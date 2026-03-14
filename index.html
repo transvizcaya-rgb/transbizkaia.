@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRANSBIZKAIA | Equipaje Camino del Norte</title>
+    
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'es',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <style>
+        :root { --azul: #003366; --amarillo: #ffcc00; --gris: #f8f9fa; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; line-height: 1.6; color: #333; scroll-behavior: smooth; }
+        
+        /* Barra de Idiomas */
+        .lang-bar { background: #222; padding: 10px 5%; display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+        .lang-bar span { color: white; font-size: 0.8rem; font-weight: bold; cursor: pointer; border: 1px solid #444; padding: 4px 10px; border-radius: 4px; transition: 0.3s; }
+        .lang-bar span:hover { background: var(--amarillo); color: var(--azul); border-color: var(--amarillo); }
+        
+        #google_translate_element { display: none; }
+
+        .top-info { background: #f0f0f0; padding: 10px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; flex-wrap: wrap; }
+        .top-info a { color: var(--azul); text-decoration: none; font-weight: bold; font-size: 0.9rem; margin-right: 15px; }
+        
+        header { background: var(--azul); color: white; padding: 15px 5%; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .header-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo-area { display: flex; align-items: center; text-decoration: none; color: white; }
+        .logo-area img { height: 55px; margin-right: 15px; border-radius: 5px; }
+        
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-weight: bold; font-size: 0.9rem; text-transform: uppercase; }
+
+        .hero { 
+            background: linear-gradient(rgba(0,51,102,0.7), rgba(0,51,102,0.7)), url('furgoneta1.jpg');
+            background-size: cover; background-position: center; height: 300px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center; padding: 0 20px;
+        }
+
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 40px 10%; text-align: center; }
+        .feature-card { padding: 20px; }
+        .icon { font-size: 2.5rem; display: block; margin-bottom: 10px; }
+
+        .section { padding: 40px 10%; }
+        .etapa-item { border: 1px solid #ddd; margin-bottom: 8px; border-radius: 5px; overflow: hidden; }
+        .etapa-header { background: var(--gris); padding: 15px; cursor: pointer; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+        .etapa-header:hover { background: #eee; }
+        .etapa-content { display: none; padding: 15px; background: white; border-top: 1px solid #ddd; }
+        .etapa-content ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+        .etapa-content li { background: #fffde7; padding: 8px; border-radius: 3px; font-size: 0.85rem; border-left: 4px solid var(--amarillo); }
+
+        .galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 20px 10%; }
+        .galeria img { width: 100%; height: 250px; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+
+        .reserva-box { background: var(--azul); color: white; border-radius: 15px; padding: 35px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 20px; }
+        input { padding: 14px; border-radius: 8px; border: none; width: 100%; box-sizing: border-box; font-size: 1rem; }
+        .btn-reserva { background: var(--amarillo); color: var(--azul); border: none; padding: 18px; font-weight: bold; cursor: pointer; border-radius: 8px; width: 100%; margin-top: 20px; font-size: 1.2rem; transition: 0.3s; }
+        .btn-reserva:hover { background: #e6b800; transform: scale(1.02); }
+
+        footer { background: #222; color: white; text-align: center; padding: 40px 10%; }
+        @media (max-width: 600px) { nav { display: none; } .galeria { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="lang-bar">
+    <span onclick="forceTranslate('es')">🇪🇸 ESP</span>
+    <span onclick="forceTranslate('en')">🇬🇧 ENG</span>
+    <span onclick="forceTranslate('fr')">🇫🇷 FRA</span>
+    <span onclick="forceTranslate('de')">🇩🇪 DEU</span>
+    <span onclick="forceTranslate('it')">🇮🇹 ITA</span>
+</div>
+
+<div id="google_translate_element"></div>
+
+<div class="top-info">
+    <div>
+        <a href="tel:+34658720382">📞 658 72 03 82</a>
+        <a href="mailto:transvizcaya@gmail.com">✉️ transvizcaya@gmail.com</a>
+    </div>
+</div>
+
+<header>
+    <div class="header-container">
+        <a href="#" class="logo-area">
+            <img src="logo.jpg" alt="Logo TRANSBIZKAIA">
+            <h1 style="margin:0; font-size: 1.4rem; letter-spacing: 1px;">TRANSBIZKAIA</h1>
+        </a>
+        <nav>
+            <a href="#etapas">Rutas</a>
+            <a href="#reserva">Reservar</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Transporte de Equipaje: Camino del Norte</h1>
+    <p>Servicio Líder de Irun a Castro Urdiales</p>
+</section>
+
+<section class="features">
+    <div class="feature-card"><span class="icon">🎒</span><h3>Seguridad 15-18kg</h3><p>Transportamos tus pertenencias con seguro y total garantía.</p></div>
+    <div class="feature-card"><span class="icon">📍</span><h3>Cobertura Local</h3><p>Recogida puntual a las 8:00 AM y entrega rápida.</p></div>
+    <div class="feature-card"><span class="icon">📱</span><h3>Gestión Directa</h3><p>Atención personalizada y reservas vía WhatsApp 24/7.</p></div>
+</section>
+
+<div class="section" id="etapas">
+    <h2 style="text-align:center; margin-bottom: 30px;">Etapas y Alojamientos</h2>
+    
+    <div class="etapa-item"><div class="etapa-header" onclick="toggleEtapa(this)">1. Irun / Hondarribia → Donostia (Pasajes) <span>▼</span></div><div class="etapa-content"><ul><li>Albergue Jakobi</li><li>Hotel Alcazar</li><li>Hotel Aitana</li><li>Pensión Bowling</li><li>Hotel Urdanibia Park</li><li>Hotel Palacete</li><li>Hotel Río Bidasoa</li><li>Parador de Hondarribia</li><li>Hotel Santiago</li><li>Hotel Bellevue</li><li>Hotel Donibanea</li></ul></div></div>
+    
+    <div class="etapa-item"><div class="etapa-header" onclick="toggleEtapa(this)">2. Donostia → Zarautz (Orio) <span>▼</span></div><div class="etapa-content"><ul><li>Albergue Ondarreta</li><li>Koba Hostel</li><li>Intelier Villa Katalina</li><li>Hotel Parma</li><li>Hostel Cats</li><li>Hotel Silken Amara Plaza</li><li>Hotel Maria Cristina</li><li>Hotel de Londres</li><li>Pensión Amalur (Orio)</li><li>Hotel Txanka Erreka</li><li>Hostel Zarautz</li><li>Hotel Olatu</li><li>Hotel Zarauz</li></ul></div></div>
+
+    <div class="etapa-item"><div class="etapa-header" onclick="toggleEtapa(this)">3. Zarautz → Deba / Itziar (Getaria/Zumaia) <span>▼</span></div><div class="etapa-content"><ul><li>Albergue Akarregi-Kanpaia</li><li>Pensión Getariano</li><li>Hotel Saiaz Getaria</li><li>Hotel Flysch (Zumaia)</li><li>Hotel Talaso Zelai</li><li>Albergue Geltoki (Itziar)</li><li>Hotel Kanala</li><li>Pensión Zumardi</li><li>Hotel Arbe (Mutriku)</li></ul></div></div>
+
+    <div class="etapa-item"><div class="etapa-header" onclick="toggleEtapa(this)">4. Deba → Markina-Xemein <span>▼</span></div><div class="etapa-content"><ul><li>Casa Rural Ikestei</li><li>Apartamentos Arriaga</li><li>Casa Rural Intxauspe</li><li>Hotel Antsotegi</li><li>Pensión Txomin Ostatua</li></ul></div></div>
+
+    <div class="etapa-item"><div class="etapa-header" onclick="toggleEtapa(this)">5. Markina-Xemein → Gernika (Munitibar) <span>▼</span></div><div class="etapa-content"><ul><li>Albergue Usandi</li><li>Monasterio de Zenarruza</li><li>Casa Rural Garro</li><li>Akelarre Ostatua</li><li>Caserío Pozueta</li><li>Hotel Gernika</li><li>Pensión Boliña</li><li>Neguetxea Boutique</li></ul></div></div>
+
+    <div class="etapa-item"><div class="etapa-header" onclick="toggleEtapa(this)">6. Gernika-Lumo → Lezama <span>▼</span></div><div class="etapa-content"><ul><li>Casa Rural Madarian</li><li>Hotel Aretxarte</li><li>Agroturismo Miamendi</li><li>Hotel Rural Matsa</li></ul></div></div>
+
+    <div class="etapa-item"><div class="etapa-header" onclick="toggleEtapa(this)">7. Lezama → Bilbao <span>▼</span></div><div class="etapa-content"><ul><li>Bilbao Hostel</li><li>BBK Good Hostel</li><li>Catalonia Gran Vía</li><li>Hotel Ercilla</li><li>Hotel Carlton</li><li>Hotel Miró</li><li>Poshtel Bilbao</li><li>Petit Palace Arana</li><li>Bilder Boutique Hotel</li></ul></div></div>
+
+    <div class="etapa-item"><div class="etapa-header" onclick="toggleEtapa(this)">8. Bilbao → Portugalete <span>▼</span></div><div class="etapa-content"><ul><li>Gran Hotel Puente Colgante</li><li>Hostal Santa María</li><li>Hotel Palacio de Oriol</li><li>Pensión Buenavista</li><li>Albergue Bideona</li><li>Hostel A Un Paso</li></ul></div></div>
+
+    <div class="etapa-item"><div class="etapa-header" onclick="toggleEtapa(this)">9. Portugalete → Muskiz (Pobeña/Ontón) <span>▼</span></div><div class="etapa-content"><ul><li>Casa rural Mugarri</li><li>Hotel Palacio Muñatones</li><li>Albergue de Muskiz</li><li>Casa Rural Pobeña</li><li>Hotel El Haya (Ontón)</li></ul></div></div>
+
+    <div class="etapa-item"><div class="etapa-header" onclick="toggleEtapa(this)">10. Muskiz → Castro Urdiales (Islares) <span>▼</span></div><div class="etapa-content"><ul><li>Hotel Las Rocas</li><li>Pensión Ardigales</li><li>Pensión Jade</li><li>Pensión Catamarán</li><li>Albergue Camping Castro</li><li>Hostel Islares</li><li>Hotel Arenillas</li><li>Hostería Villa De Castro</li><li>Hotel Agua Viva & Spa</li></ul></div></div>
+</div>
+
+<div class="galeria">
+    <img src="furgoneta2.jpg" alt="Flota Transbizkaia">
+    <img src="furgoneta3.jpg" alt="Equipaje Seguro">
+</div>
+
+<section class="section" id="reserva">
+    <div class="reserva-box">
+        <h2 style="text-align:center;margin-top:0;">Reserva por WhatsApp</h2>
+        <div class="form-grid">
+            <input type="text" id="nombre" placeholder="Nombre Peregrino">
+            <input type="text" id="origen" placeholder="Alojamiento Origen">
+            <input type="text" id="destino" placeholder="Alojamiento Destino">
+            <input type="date" id="fecha">
+            <input type="number" id="bultos" placeholder="Nº Bultos">
+        </div>
+        <button class="btn-reserva" onclick="enviarWhatsApp()">Confirmar Reserva Ahora</button>
+    </div>
+</section>
+
+<footer>
+    <h3>TRANSBIZKAIA 2026</h3>
+    <p>Teléfono: 658 72 03 82</p>
+    <p>Email: transvizcaya@gmail.com</p>
+    <p style="font-size: 0.8rem; color: #888; margin-top: 20px;">Buen Camino, Peregrino.</p>
+</footer>
+
+<script>
+    function toggleEtapa(header) {
+        const content = header.nextElementSibling;
+        const span = header.querySelector('span');
+        const isOpen = content.style.display === "block";
+        content.style.display = isOpen ? "none" : "block";
+        span.innerText = isOpen ? "▼" : "▲";
+    }
+
+    // TRADUCCIÓN REFORZADA PARA GITHUB
+    function forceTranslate(lang) {
+        const combo = document.querySelector('.goog-te-combo');
+        if (combo) {
+            combo.value = lang;
+            combo.dispatchEvent(new Event('change', { bubbles: true }));
+        } else {
+            console.log("Cargando traductor...");
+        }
+    }
+
+    function enviarWhatsApp() {
+        const n = document.getElementById('nombre').value;
+        const o = document.getElementById('origen').value;
+        const d = document.getElementById('destino').value;
+        const f = document.getElementById('fecha').value;
+        const b = document.getElementById('bultos').value;
+        
+        if(!n || !o || !d) { alert("Por favor, rellena los datos de la reserva."); return; }
+
+        const msg = `Hola TRANSBIZKAIA! Reserva:%0A- Nombre: ${n}%0A- Origen: ${o}%0A- Destino: ${d}%0A- Fecha: ${f}%0A- Bultos: ${b}`;
+        window.open(`https://wa.me/34658720382?text=${msg}`, '_blank');
+    }
+</script>
+</body>
+</html>
